@@ -19,8 +19,6 @@ public interface DeedRepository extends JpaRepository<Deed, Long>, JpaSpecificat
 
     List<Deed> findByCategory(String category);
 
-    List<Deed> findBySentiment(String sentiment);
-
     List<Deed> findByPointsBetween(int minPoints, int maxPoints);
 
 }
