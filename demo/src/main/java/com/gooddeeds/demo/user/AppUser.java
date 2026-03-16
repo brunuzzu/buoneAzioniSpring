@@ -1,8 +1,13 @@
 package com.gooddeeds.demo.user;
 
+import java.util.List;
+
+import com.gooddeeds.demo.deed.Deed;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class AppUser {
@@ -15,6 +20,9 @@ public class AppUser {
     private String password;
     private String nome;
     private String cognome;
+
+    @OneToMany(mappedBy = "user")
+    private List<Deed> deeds;
 
     public AppUser() {
     }

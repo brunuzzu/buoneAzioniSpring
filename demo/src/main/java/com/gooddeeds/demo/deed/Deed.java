@@ -2,10 +2,18 @@ package com.gooddeeds.demo.deed;
 
 import java.sql.Blob;
 import java.time.LocalDate;
+import java.util.List;
 
+import org.hibernate.mapping.Join;
+
+import com.gooddeeds.demo.user.AppUser;
+
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Deed {
@@ -19,7 +27,11 @@ public class Deed {
     private Blob image;
     private int points;
     private String category;
-    private String[] sentiment;
+    @ElementCollection
+    private List<String> sentiment;
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private AppUser user;
 
     public Deed() {
     }
@@ -63,7 +75,7 @@ public class Deed {
         return category;
     }
 
-    public String[] getSentiment() {
+    public List<String> getSentiment() {
         return sentiment;
     }
 
@@ -95,7 +107,7 @@ public class Deed {
         this.category = category;
     }
 
-    public void setSentiment(String[] sentiment) {
+    public void setSentiment(List<String> sentiment) {
         this.sentiment = sentiment;
     }
 
