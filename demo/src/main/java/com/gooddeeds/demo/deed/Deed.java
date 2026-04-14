@@ -4,8 +4,6 @@ import java.sql.Blob;
 import java.time.LocalDate;
 import java.util.List;
 
-import org.hibernate.mapping.Join;
-
 import com.gooddeeds.demo.user.AppUser;
 
 import jakarta.persistence.ElementCollection;
@@ -34,13 +32,6 @@ public class Deed {
     private AppUser user;
 
     public Deed() {
-    }
-
-    public Deed(String title, String description, LocalDate date, boolean isCompleted) {
-        this.title = title;
-        this.description = description;
-        this.date = date;
-        this.isCompleted = isCompleted;
     }
 
     public Long getId() {
